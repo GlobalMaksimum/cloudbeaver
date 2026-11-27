@@ -7,5 +7,6 @@
 
    <plugin id="io.cloudbeaver.resources.drivers.base" version="0.0.0"/>
    <plugin id="io.cloudbeaver.ext.singlestore" version="0.0.0"/>
+   <plugin id="io.cloudbeaver.ext.kyuubi" version="0.0.0"/>
 
 </feature>

@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Vendor: GlobalMaksimum
+Bundle-Name: CloudBeaver Apache Kyuubi support
+Bundle-SymbolicName: io.cloudbeaver.ext.kyuubi;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Bundle-ActivationPolicy: lazy
+Require-Bundle: org.jkiss.dbeaver.ext.generic
+Automatic-Module-Name: io.cloudbeaver.ext.kyuubi

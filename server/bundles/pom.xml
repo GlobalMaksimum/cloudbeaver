@@ -33,6 +33,7 @@
 
         <module>io.cloudbeaver.resources.drivers.base</module>
         <module>io.cloudbeaver.ext.singlestore</module>
+        <module>io.cloudbeaver.ext.kyuubi</module>
 
         <module>io.cloudbeaver.product.ce</module>
     </modules>

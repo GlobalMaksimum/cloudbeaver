@@ -69,7 +69,7 @@
         <driver id="sqlserver:microsoft"/>
         <driver id="generic:trino_jdbc"/>
         <driver id="duckdb:duckdb_jdbc"/>
-        <driver id="generic:kyuubi_hive"/>
+        <driver id="kyuubi:kyuubi"/>
         <driver id="hana:sap_hana"/>
         <driver id="vertica:vertica-jdbc-8"/>
         <driver id="singlestore:singlestore"/>

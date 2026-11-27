@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.2"?>
+<plugin>
+
+    <!--
+        Apache Kyuubi with the kyuubi JDBC subprotocol (jdbc:kyuubi://).
+        DBeaver's own driver (generic:kyuubi_hive) builds jdbc:hive2:// URLs and a driver definition cannot be
+        patched from another plugin, so this is a child of the generic provider (navigator tree, model and
+        provider properties are inherited) whose driver replaces generic:kyuubi_hive: existing connections
+        move to it when they are loaded.
+    -->
+    <extension point="org.jkiss.dbeaver.dataSourceProvider">
+        <datasource
+            class="org.jkiss.dbeaver.ext.generic.GenericDataSourceProvider"
+            description="Apache Kyuubi"
+            id="kyuubi"
+            parent="generic"
+            dialect="generic"
+            label="Apache Kyuubi"
+            icon="icons/kyuubi_hive_icon.png"
+            inheritProviderProperties="true">
+
+            <drivers managable="true">
+                <driver
+                        id="kyuubi"
+                        label="Apache Kyuubi"
+                        icon="icons/kyuubi_hive_icon.png"
+                        iconBig="icons/kyuubi_hive_icon_big.png"
+                        class="org.apache.kyuubi.jdbc.KyuubiHiveDriver"
+                        sampleURL="jdbc:kyuubi://{host}[:{port}][/{database}]"
+                        defaultPort="10009"
+                        description="Kyuubi JDBC driver"
+                        supportedConfigurationTypes="MANUAL,URL"
+                        webURL="https://kyuubi.apache.org/docs/latest/client/jdbc/kyuubi_jdbc.html"
+                        category="Hadoop"
+                        categories="hadoop"
+                        singleConnection="true">
+                    <replace provider="generic" driver="kyuubi_hive"/>
+
+                    <file type="jar" path="maven:/org.apache.kyuubi:kyuubi-hive-jdbc-shaded:RELEASE[1.12.0]" bundle="!drivers.kyuubi"/>
+                    <file type="jar" path="drivers/kyuubi" bundle="drivers.kyuubi"/>
+
+                    <parameter name="supports-truncate" value="false"/>
+                    <parameter name="supports-references" value="false"/>
+                </driver>
+            </drivers>
+        </datasource>
+    </extension>
+
+</plugin>
