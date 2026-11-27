@@ -20,6 +20,9 @@
         <resource name="drivers/mssql/new"/>
         <resource name="drivers/trino"/>
         <resource name="drivers/kyuubi"/>
+        <resource name="drivers/hana"/>
+        <resource name="drivers/vertica"/>
+        <resource name="drivers/singlestore"/>
     </extension>
 
     <!-- Bundles  -->
@@ -42,6 +45,9 @@
         <bundle id="drivers.mssql.new" label="SQL Server drivers"/>
         <bundle id="drivers.trino" label="Trino drivers"/>
         <bundle id="drivers.kyuubi" label="Apache Kyuubi drivers"/>
+        <bundle id="drivers.hana" label="SAP HANA drivers"/>
+        <bundle id="drivers.vertica" label="Vertica drivers"/>
+        <bundle id="drivers.singlestore" label="SingleStore drivers"/>
     </extension>
 
     <!-- Enabled drivers -->
@@ -64,6 +70,9 @@
         <driver id="generic:trino_jdbc"/>
         <driver id="duckdb:duckdb_jdbc"/>
         <driver id="generic:kyuubi_hive"/>
+        <driver id="hana:sap_hana"/>
+        <driver id="vertica:vertica-jdbc-8"/>
+        <driver id="mysql:singlestore"/>
     </extension>
 
 

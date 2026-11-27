@@ -33,6 +33,9 @@
         <module>sqlite</module>
         <module>sqlserver</module>
         <module>trino</module>
+        <module>sap_hana</module>
+        <module>vertica</module>
+        <module>singlestore</module>
     </modules>
 
     <build>
