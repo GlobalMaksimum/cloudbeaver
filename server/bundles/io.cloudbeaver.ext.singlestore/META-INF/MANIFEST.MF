@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Vendor: GlobalMaksimum
+Bundle-Name: CloudBeaver SingleStore support
+Bundle-SymbolicName: io.cloudbeaver.ext.singlestore;singleton:=true
+Bundle-Version: 1.0.0.qualifier
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Bundle-ActivationPolicy: lazy
+Require-Bundle: org.jkiss.dbeaver.ext.mysql
+Automatic-Module-Name: io.cloudbeaver.ext.singlestore

@@ -72,7 +72,7 @@
         <driver id="generic:kyuubi_hive"/>
         <driver id="hana:sap_hana"/>
         <driver id="vertica:vertica-jdbc-8"/>
-        <driver id="mysql:singlestore"/>
+        <driver id="singlestore:singlestore"/>
     </extension>
 
 

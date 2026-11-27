@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.2"?>
+<plugin>
+
+    <!--
+        SingleStore was moved out of DBeaver Community (ext.mysql) in 26.x.
+        Re-define it as a child of the MySQL provider: navigator tree, model classes
+        and provider properties are inherited from "mysql".
+    -->
+    <extension point="org.jkiss.dbeaver.dataSourceProvider">
+        <datasource
+            class="org.jkiss.dbeaver.ext.mysql.MySQLDataSourceProvider"
+            description="SingleStore"
+            id="singlestore"
+            parent="mysql"
+            dialect="mysql"
+            label="SingleStore"
+            icon="icons/singlestore_icon.png"
+            inheritProviderProperties="true">
+
+            <drivers managable="true">
+                <driver
+                        id="singlestore"
+                        label="SingleStore"
+                        icon="icons/singlestore_icon.png"
+                        iconBig="icons/singlestore_icon_big.png"
+                        logoImage="icons/singlestore_logo.png"
+                        class="com.singlestore.jdbc.Driver"
+                        sampleURL="jdbc:singlestore://{host}[:{port}]/[{database}]"
+                        useURL="true"
+                        defaultPort="3306"
+                        webURL="https://docs.singlestore.com/managed-service/en/connect-to-your-workspace/connect-with-dbeaver.html"
+                        description="SingleStore JDBC driver"
+                        supportedConfigurationTypes="MANUAL,URL"
+                        categories="sql">
+                    <property name="@dbeaver-default-resultset.maxrows.sql" value="true"/>
+                    <parameter name="supports-references" value="false"/>
+                    <parameter name="supports-transactions" value="false"/>
+                    <parameter name="supports-users" value="false"/>
+                    <parameter name="supports-events" value="false"/>
+                    <parameter name="supports-partitions" value="false"/>
+                    <parameter name="supports-alter-view" value="true"/>
+                    <parameter name="supports-mysql-fetch-transform" value="false"/>
+                    <parameter name="supports-triggers" value="false"/>
+
+                    <file type="jar" path="maven:/com.singlestore:singlestore-jdbc-client:RELEASE[1.2.12]" bundle="!drivers.singlestore"/>
+                    <file type="jar" path="drivers/singlestore" bundle="drivers.singlestore"/>
+                </driver>
+            </drivers>
+        </datasource>
+    </extension>
+
+</plugin>
