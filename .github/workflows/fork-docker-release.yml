@@ -10,9 +10,11 @@ on:
       image-tag:
         description: "Docker image tag (defaults to dbeaver-ref)"
         required: false
+  # Tag format: <upstream version>-gbm<n>, e.g. 26.2.5.2-gbm1. The part before the
+  # first "-" selects the dbeaver/dbeaver-common/datadam-api tag; the full tag is the image tag.
   push:
     tags:
-      - "*"
+      - "*-gbm*"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -27,11 +29,23 @@ jobs:
       contents: read
       packages: write
 
-    env:
-      # On tag push the upstream deps are checked out at the same tag name.
-      DEPS_REF: ${{ inputs.dbeaver-ref || github.ref_name }}
-
     steps:
+      - name: Resolve versions
+        env:
+          INPUT_DEPS_REF: ${{ inputs.dbeaver-ref }}
+          INPUT_IMAGE_TAG: ${{ inputs.image-tag }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            deps_ref="${GITHUB_REF_NAME%%-*}"
+            image_tag="$GITHUB_REF_NAME"
+          else
+            deps_ref="$INPUT_DEPS_REF"
+            image_tag="${INPUT_IMAGE_TAG:-$INPUT_DEPS_REF}"
+          fi
+          echo "Dependencies: $deps_ref, image tag: $image_tag"
+          echo "DEPS_REF=$deps_ref" >> "$GITHUB_ENV"
+          echo "IMAGE_TAG=$image_tag" >> "$GITHUB_ENV"
+
       - name: Checkout cloudbeaver
         uses: actions/checkout@v4
         with:
@@ -79,7 +93,7 @@ jobs:
           images: |
             ghcr.io/globalmaksimum/cloudbeaver
             henkan.azurecr.io/globalmaksimum/cloudbeaver
-          tags: type=raw,value=${{ inputs.image-tag || env.DEPS_REF }}
+          tags: type=raw,value=${{ env.IMAGE_TAG }}
 
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
