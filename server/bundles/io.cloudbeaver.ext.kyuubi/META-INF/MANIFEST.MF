@@ -6,5 +6,8 @@ Bundle-SymbolicName: io.cloudbeaver.ext.kyuubi;singleton:=true
 Bundle-Version: 1.0.0.qualifier
 Bundle-RequiredExecutionEnvironment: JavaSE-21
 Bundle-ActivationPolicy: lazy
-Require-Bundle: org.jkiss.dbeaver.ext.generic
+Require-Bundle: org.jkiss.dbeaver.model,
+ org.jkiss.dbeaver.model.jdbc,
+ org.jkiss.dbeaver.ext.generic
+Export-Package: io.cloudbeaver.ext.kyuubi.model
 Automatic-Module-Name: io.cloudbeaver.ext.kyuubi

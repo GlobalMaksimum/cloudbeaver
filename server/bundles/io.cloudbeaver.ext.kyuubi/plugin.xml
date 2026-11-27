@@ -3,7 +3,7 @@
 <plugin>
 
     <!--
-        Apache Kyuubi with the kyuubi JDBC subprotocol (jdbc:kyuubi://).
+        Apache Kyuubi (Spark SQL engine) with the kyuubi JDBC subprotocol (jdbc:kyuubi://).
         DBeaver's own driver (generic:kyuubi_hive) builds jdbc:hive2:// URLs and a driver definition cannot be
         patched from another plugin, so this is a child of the generic provider (navigator tree, model and
         provider properties are inherited) whose driver replaces generic:kyuubi_hive: existing connections
@@ -11,11 +11,11 @@
     -->
     <extension point="org.jkiss.dbeaver.dataSourceProvider">
         <datasource
-            class="org.jkiss.dbeaver.ext.generic.GenericDataSourceProvider"
+            class="org.jkiss.dbeaver.ext.generic.GenericDataSourceProviderBasic"
             description="Apache Kyuubi"
             id="kyuubi"
             parent="generic"
-            dialect="generic"
+            dialect="spark"
             label="Apache Kyuubi"
             icon="icons/kyuubi_hive_icon.png"
             inheritProviderProperties="true">
@@ -29,7 +29,7 @@
                         class="org.apache.kyuubi.jdbc.KyuubiHiveDriver"
                         sampleURL="jdbc:kyuubi://{host}[:{port}][/{database}]"
                         defaultPort="10009"
-                        description="Kyuubi JDBC driver"
+                        description="Kyuubi JDBC driver (Spark SQL engine)"
                         supportedConfigurationTypes="MANUAL,URL"
                         webURL="https://kyuubi.apache.org/docs/latest/client/jdbc/kyuubi_jdbc.html"
                         category="Hadoop"
@@ -40,11 +40,30 @@
                     <file type="jar" path="maven:/org.apache.kyuubi:kyuubi-hive-jdbc-shaded:RELEASE[1.12.0]" bundle="!drivers.kyuubi"/>
                     <file type="jar" path="drivers/kyuubi" bundle="drivers.kyuubi"/>
 
+                    <parameter name="meta-model" value="kyuubi"/>
                     <parameter name="supports-truncate" value="false"/>
                     <parameter name="supports-references" value="false"/>
+
+                    <provider-properties>
+                        <propertyGroup label="Spark">
+                            <property id="@kyuubi-catalogs@" label="Catalogs" type="string" defaultValue="iceberg"
+                                      description="Comma separated Spark catalogs to show in the navigator. Catalogs configured as spark.sql.catalog.&lt;name&gt; are found automatically; list them here when the server hides its configuration."/>
+                        </propertyGroup>
+                    </provider-properties>
                 </driver>
             </drivers>
         </datasource>
+    </extension>
+
+    <extension point="org.jkiss.dbeaver.sqlDialect">
+        <dialect id="spark" parent="generic" class="io.cloudbeaver.ext.kyuubi.model.SparkSQLDialect" label="Spark SQL"
+                 description="Apache Spark SQL 3.5 dialect with the Apache Iceberg SQL extensions."
+                 icon="icons/kyuubi_hive_icon.png">
+        </dialect>
+    </extension>
+
+    <extension point="org.jkiss.dbeaver.generic.meta">
+        <meta id="kyuubi" class="io.cloudbeaver.ext.kyuubi.model.KyuubiMetaModel" dialect="spark"/>
     </extension>
 
 </plugin>
