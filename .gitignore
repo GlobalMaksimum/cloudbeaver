@@ -48,3 +48,4 @@ deploy/cloudbeaver
 server/**/target
 apps/**/target
 osgi-cache/
+.idea
